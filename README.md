@@ -11,8 +11,9 @@
 | [03_prepare_manual_reviews](notebooks/03_prepare_manual_reviews.ipynb) | Подготовка дополнительных отзывов к разметке |
 | [04_text_training](notebooks/04_text_training.ipynb) | TF-IDF + логистическая регрессия и CatBoost |
 | [05_image_training_resume](notebooks/05_image_training_resume.ipynb) | YOLO11n и Faster R-CNN с продолжением обучения |
+| [06_generate_synthetic_pet_heads](notebooks/06_generate_synthetic_pet_heads.ipynb) | Генерация фотографий животных и автоматическая разметка голов |
 
-В обоих экспериментах сравниваются четыре варианта: исходные данные; исходные + ручные; исходные + искусственные; исходные + ручные и искусственные. Для изображений искусственное дополнение - горизонтальное отражение, а не генерация ИИ. Разбиение выполняется до обогащения; тестовая часть не попадает в обучение.
+В обоих экспериментах сравниваются четыре варианта: исходные данные; исходные + ручные; исходные + искусственные; исходные + ручные и искусственные. В эксперименте № 05 искусственное дополнение состоит из горизонтальных отражений. Разбиение выполняется до обогащения; тестовая часть не попадает в обучение.
 
 ## Запуск в Colab
 
@@ -25,6 +26,10 @@
 | Ручное дополнение | `manual/text/manual_text_agreed_112.json` | `manual/images/main/`, `manual/images/annotations_final.json` |
 | Искусственное дополнение | `augmented/text/draft_codex.json` | `augmented/images/augmented_images.zip` |
 | Результаты обучения | `results/text/training/<run_id>/` | `results/images/training/<run_id>/` |
+
+### Генерация синтетических изображений
+
+Ноутбук № 06 создаёт на GPU Colab выборку из 1 125 кошек и 1 125 собак с помощью [FLUX.1 Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell). Нужен доступ к модели на Hugging Face. Рамки `pet_head` ставит YOLO11n из базового эксперимента. Фото, рамки и журнал попыток сохраняются в `augmented/images/flux_schnell_pet_head/` на Drive. Повторный запуск в той же папке продолжает генерацию. Сгенерированные фото предназначены для обучения.
 
 ### Продолжение детекции
 
